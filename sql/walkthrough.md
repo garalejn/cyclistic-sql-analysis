@@ -12,7 +12,6 @@ Understand how casual riders and annual members use Cyclistic's bike-share servi
 
 - SQL
 - Google BigQuery
-- GitHub
 
 ## Dataset Overview
 
@@ -43,8 +42,4 @@ The analysis aims to provide actionable insights that can support customer engag
 
 ## Complete SQL Code
 
-[View the complete SQL analysis](sql/cyclistic_analysis.sql)
-
----
-
-**Author:** Alex Garcia
+[View the complete SQL analysis]([sql/cyclistic_analysis.sql](https://github.com/ag4rcia/cyclistic-sql-analysis/blob/main/sql/cyclistic_analysis.sql))
