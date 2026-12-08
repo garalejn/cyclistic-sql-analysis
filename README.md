@@ -1,6 +1,6 @@
 # Cyclistic | Bike-Share Data Analysis
 
-`SQL` `Google BigQuery` `Data Analytics`
+`BigQuery SQL` `Tableau` `Pomelli (Google Labs)`
 
 ## Project Overview
 
