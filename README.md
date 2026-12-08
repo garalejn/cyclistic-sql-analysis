@@ -1,6 +1,6 @@
 # Cyclistic | Bike-Share Data Analysis
 
-`BigQuery SQL` `Tableau` `Pomelli (Google Labs)`
+`BigQuery SQL` `Data Visualization`
 
 ## Project Overview
 
@@ -18,10 +18,10 @@ Analyzed 588,724 bike-share trip records from Q1 2025 to evaluate ridership patt
 
 ## Technical Skills
 
-- Data consolidation using UNION ALL
+- Data consolidation using `UNION ALL`
 - Data validation and quality checks
 - Timestamp manipulation and feature engineering
-- Aggregations using COUNT, AVG, and GROUP BY
+- Aggregations using `COUNT`, `AVG`, and `GROUP BY`
 - Customer segmentation
 - Frequency-based ranking
 
@@ -34,13 +34,20 @@ Analyzed 588,724 bike-share trip records from Q1 2025 to evaluate ridership patt
 - Bike-type preferences
 - Popular bike-share stations
 
+## Featured Visualization
+
+### Hourly Ridership by Membership Type
+
+![Hourly Ridership](images/hourly_ridership.png)
+
 ## Project Navigation
 
 | Resource | Description |
 |---|---|
 | [SQL Walkthrough](walkthrough.md) | Selected queries and analytical techniques |
-| [Key Findings](findings.md) | Results and business implications |
+| [Key Findings](findings.md) | Visualizations, results, and business implications |
 | [Complete SQL Code](sql/cyclistic_analysis.sql) | Full SQL analysis |
+| [Visualizations](images/) | Collection of data visualizations |
 
 ---
 
