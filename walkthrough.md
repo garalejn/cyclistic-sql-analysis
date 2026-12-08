@@ -1,45 +1,152 @@
-# Cyclistic Bike-Share Analysis
+# SQL Walkthrough
 
-## Project Overview
+## 01 — Data Consolidation
 
-This project explores Cyclistic bike-share trip data using SQL and Google BigQuery. The objective is to identify rider behavior patterns and generate insights that can support data-driven business decisions.
+**Query 4 | UNION ALL**
 
-## Business Objective
+Combined three monthly datasets into a single quarterly dataset.
 
-Understand how casual riders and annual members use Cyclistic's bike-share services and identify opportunities to convert casual riders into annual members.
+```sql
+SELECT * FROM cyclistic.JanData2025
+UNION ALL
+SELECT * FROM cyclistic.FebData2025
+UNION ALL
+SELECT * FROM cyclistic.MarData2025;
+```
 
-## Tools & Technologies
+**Result:** 588,724 trip records.
 
-- SQL
-- Google BigQuery
+## 02 — Data Cleaning
 
-## Dataset Overview
+**Query 16 | Filtering and Table Creation**
 
-The dataset contains 588,724 bike-share trip records collected during the first quarter of 2025.
+Filtered trips by duration and excluded records with missing station names.
 
-| Month | Total Records |
+```sql
+CREATE OR REPLACE TABLE cyclistic.q1_2025_cleaned AS
+SELECT *
+FROM cyclistic.q1_2025
+WHERE TIMESTAMP_DIFF(ended_at, started_at, MINUTE)
+      BETWEEN 1 AND 1440
+AND start_station_name IS NOT NULL
+AND end_station_name IS NOT NULL;
+```
+
+**Result:** 417,656 records retained.
+
+## 03 — Feature Engineering
+
+**Query 24 | TIMESTAMP_DIFF, EXTRACT, CASE**
+
+Created derived variables for ride duration, day of week, hour of day, and trip classification.
+
+```sql
+CREATE OR REPLACE TABLE cyclistic.q1_2025_processed AS
+SELECT *,
+    TIMESTAMP_DIFF(ended_at, started_at, MINUTE)
+        AS ride_length_minutes,
+    EXTRACT(DAYOFWEEK FROM started_at) AS day_number,
+    EXTRACT(HOUR FROM started_at) AS hour_number,
+    CASE
+        WHEN start_station_name = end_station_name
+            THEN 'Round Trip'
+        ELSE 'One Way'
+    END AS trip_type
+FROM cyclistic.q1_2025_cleaned;
+```
+
+## 04 — Weekly Ridership
+
+**Query 28 | Multi-Column Aggregation**
+
+Aggregated ride frequency by membership type and day of the week.
+
+```sql
+SELECT
+    member_casual,
+    day_number,
+    COUNT(*) AS total_rides
+FROM cyclistic.q1_2025_processed
+GROUP BY member_casual, day_number
+ORDER BY member_casual, day_number;
+```
+
+<!-- Insert weekly ridership results here -->
+
+## 05 — Hourly Ridership
+
+**Query 29 | COUNT and GROUP BY**
+
+Grouped trips by hour and membership type to evaluate demand patterns.
+
+```sql
+SELECT
+    member_casual,
+    hour_number,
+    COUNT(*) AS total_rides
+FROM cyclistic.q1_2025_processed
+GROUP BY member_casual, hour_number
+ORDER BY member_casual, hour_number;
+```
+
+<!-- Insert hourly ridership results here -->
+
+## 06 — Average Ride Duration
+
+**Query 30 | AVG and ROUND**
+
+Calculated mean trip duration for each customer segment.
+
+```sql
+SELECT
+    member_casual,
+    ROUND(AVG(ride_length_minutes), 2)
+        AS avg_ride_length
+FROM cyclistic.q1_2025_processed
+GROUP BY member_casual;
+```
+
+<!-- Insert average ride duration results here -->
+
+## 07 — Long-Duration Trips
+
+**Query 31 | Filtered Aggregation**
+
+Counted trips lasting at least 30 minutes by membership type.
+
+```sql
+SELECT
+    member_casual,
+    COUNT(*) AS long_rides
+FROM cyclistic.q1_2025_processed
+WHERE ride_length_minutes >= 30
+GROUP BY member_casual;
+```
+
+| Rider Type | Long Rides |
 |---|---:|
-| January 2025 | 138,689 |
-| February 2025 | 151,880 |
-| March 2025 | 298,155 |
-| **Total** | **588,724** |
+| Casual | 12,013 |
+| Member | 13,217 |
 
-## 01. Data Preparation
+## 08 — Station Popularity
 
-Three monthly datasets were consolidated using UNION ALL to create a single dataset for analysis. Record counts were used to validate the combined dataset.
+**Query 34 | Frequency-Based Ranking**
 
-## 02. Data Cleaning
+Ranked the ten most frequently used starting stations among casual riders.
 
-The purpose of this stage is to evaluate data quality and ensure the dataset is suitable for analysis.
+```sql
+SELECT start_station_name
+FROM cyclistic.q1_2025_processed
+WHERE member_casual = 'casual'
+GROUP BY start_station_name
+ORDER BY COUNT(*) DESC
+LIMIT 10;
+```
 
-## 03. Exploratory Data Analysis
+<!-- Insert station ranking results here -->
 
-The analysis focuses on understanding rider behavior, identifying usage patterns, and exploring differences between casual riders and annual members.
+---
 
-## 04. Business Insights
-
-The analysis aims to provide actionable insights that can support customer engagement, membership growth, and marketing strategies.
-
-## Complete SQL Code
-
-[View the complete SQL analysis]([sql/cyclistic_analysis.sql](https://github.com/ag4rcia/cyclistic-sql-analysis/blob/main/sql/cyclistic_analysis.sql))
+[Complete SQL Code](sql/cyclistic_analysis.sql) |
+[Key Findings](findings.md) |
+[README](README.md)
