@@ -144,9 +144,3 @@ LIMIT 10;
 ```
 
 <!-- Insert station ranking results here -->
-
----
-
-[Complete SQL Code](sql/cyclistic_analysis.sql) |
-[Key Findings](findings.md) |
-[README](README.md)
