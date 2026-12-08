@@ -4,17 +4,23 @@
 
 ## Project Overview
 
-Analyzed 588,724 bike-share trip records from Q1 2025 to evaluate ridership patterns, trip characteristics, and differences between casual riders and annual members.
+Cyclistic is a fictional bike-share company serving two customer segments: casual riders who purchase short-term passes and annual members who pay for a yearly subscription.
+
+This project analyzes 588,724 bike-share trip records from Q1 2025 using BigQuery SQL and Tableau to identify differences in riding behavior between these customer segments.
+
+## Business Objective
+
+Identify how casual riders and annual members differ in their riding habits and leverage these insights to develop targeted marketing strategies that encourage casual riders to become annual members.
 
 ## Dataset
 
-| Metric | Records |
+| BigQuery Table | Records |
 |---|---:|
-| January 2025 | 138,689 |
-| February 2025 | 151,880 |
-| March 2025 | 298,155 |
-| Total Raw Records | 588,724 |
-| Cleaned Records | 417,656 |
+| `JanData2025` | 138,689 |
+| `FebData2025` | 151,880 |
+| `MarData2025` | 298,155 |
+| `Total_Raw_Records` | **588,724** |
+| `q1_2025_cleaned` | 417,656 |
 
 ## Technical Skills
 
