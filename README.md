@@ -1,47 +1,43 @@
-# Cyclistic Bike-Share Analysis
+# Cyclistic | Bike-Share Data Analysis
 
-**SQL | Google BigQuery | Data Analytics**
+`SQL` `Google BigQuery` `Data Analytics`
 
 ## Project Overview
 
-An analysis of 588,724 bike-share trip records from Q1 2025 to identify rider behavior patterns, evaluate differences between casual riders and annual members, and support data-driven marketing decisions.
-
-## Business Objective
-
-Identify opportunities to convert casual riders into annual members by understanding how different customer segments use Cyclistic's bike-share services.
+Analyzed 588,724 bike-share trip records from Q1 2025 to evaluate ridership patterns, trip characteristics, and differences between casual riders and annual members.
 
 ## Dataset
 
-| Period | Records |
+| Metric | Records |
 |---|---:|
 | January 2025 | 138,689 |
 | February 2025 | 151,880 |
 | March 2025 | 298,155 |
-| **Total** | **588,724** |
+| Total Raw Records | 588,724 |
+| Cleaned Records | 417,656 |
 
 ## Technical Skills
 
-- SQL and Google BigQuery
-- Data preparation and validation
-- Data cleaning
-- Exploratory data analysis
-- Data aggregation
+- Data consolidation using UNION ALL
+- Data validation and quality checks
+- Timestamp manipulation and feature engineering
+- Aggregations using COUNT, AVG, and GROUP BY
 - Customer segmentation
-- Business intelligence
+- Frequency-based ranking
+
+## Analytical Focus
+
+- Ride frequency by membership type
+- Hourly and weekly riding patterns
+- Average trip duration
+- Round-trip vs. one-way usage
+- Bike-type preferences
+- Popular bike-share stations
 
 ## Project Navigation
 
-| Section | Description |
+| Resource | Description |
 |---|---|
-| [Technical Walkthrough](walkthrough.md) | Analytical process, SQL queries, and results |
-| [Complete SQL Code](sql/cyclistic_analysis.sql) | Full SQL project |
-| [AI Marketing Strategy](ai_marketing.md) | Application of generative AI to data-driven marketing |
-
-## Project Workflow
-
-1. Data collection
-2. Data preparation
-3. Data cleaning and validation
-4. Exploratory data analysis
-5. Business insights and recommendations
-6. AI-assisted marketing strateg
+| [SQL Walkthrough](walkthrough.md) | Selected queries and analytical techniques |
+| [Key Findings](findings.md) | Results and business implications |
+| [Complete SQL Code](sql/cyclistic_analysis.sql) | Full SQL analysis |
