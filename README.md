@@ -1,20 +1,20 @@
 # Cyclistic | Bike-Share Data Analysis
 
-`BigQuery SQL` `Tableau` `Feature Engineering` `Data Aggregation` `Customer Segmentation`
+`BigQuery SQL` `Tableau` `Data Cleaning` `Feature Engineering` `Data Aggregation` `Exploratory Data Analysis`
 
 ## Project Overview
 
-Cyclistic is a fictional bike-share company serving two customer segments: casual riders who purchase short-term passes and annual members who pay for a yearly subscription.
+Cyclistic is a bike-share company serving casual riders and annual members.
 
-This project analyzes 588,724 bike-share trip records from Q1 2025 using BigQuery SQL and Tableau to identify differences in riding behavior between these customer segments.
+This project analyzes 588,724 bike-share trip records from Q1 2025 to identify differences in riding behavior and develop marketing strategies to convert casual riders into annual members.
 
-## Business Objective
+## Objective
 
 Identify how casual riders and annual members differ in their riding habits and leverage these insights to develop targeted marketing strategies that encourage casual riders to become annual members.
 
 ## Dataset
 
-| BigQuery Table | Records |
+| Table | Records |
 |---|---:|
 | `JanData2025` | 138,689 |
 | `FebData2025` | 151,880 |
@@ -25,36 +25,28 @@ Identify how casual riders and annual members differ in their riding habits and 
 ## Technical Skills
 
 - Data consolidation using `UNION ALL`
-- Data validation and quality checks
-- Timestamp manipulation and feature engineering
+- Data cleaning and validation
+- Feature engineering using `CASE`, `EXTRACT`, and `TIMESTAMP_DIFF`
 - Aggregations using `COUNT`, `AVG`, and `GROUP BY`
-- Customer segmentation
-- Frequency-based ranking
+- Rider behavior analysis
+- Data visualization in Tableau
 
-## Analytical Focus
+## Results
 
-- Ride frequency by membership type
-- Hourly and weekly riding patterns
-- Average trip duration
-- Round-trip vs. one-way usage
-- Bike-type preferences
-- Popular bike-share stations
+<p align="center">
+  <img width="600" alt="Hourly Ridership by Membership Type" src="https://github.com/user-attachments/assets/126efff2-df0c-4186-b6f8-2e88dadcf06f" />
+</p>
 
-## Featured Visualization
+**Key Finding:** Annual members exhibit distinct ridership
+peaks at 8 AM and 5 PM, suggesting commuting behavior,
+while casual ridership gradually increases throughout
+the day, peaking at 5 PM.
 
-### Hourly Ridership by Membership Type
+**Business Implication:** Target casual riders with
+membership promotions during peak afternoon riding hours.
 
-![Hourly Ridership](images/hourly_ridership.png)
-
-## Project Navigation
-
-| Resource | Description |
-|---|---|
-| [SQL Walkthrough](walkthrough.md) | Selected queries and analytical techniques |
-| [Key Findings](findings.md) | Visualizations, results, and business implications |
-| [Complete SQL Code](sql/cyclistic_analysis.sql) | Full SQL analysis |
-| [Visualizations](images/) | Collection of data visualizations |
+[View Additional Findings](findings.md)
 
 ---
 
-*COOP Careers Data Analytics Fellowship.*
+*Fall 2026 COOP Careers Data Analytics Fellowship.*
