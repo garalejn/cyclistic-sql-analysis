@@ -41,3 +41,7 @@ Analyzed 588,724 bike-share trip records from Q1 2025 to evaluate ridership patt
 | [SQL Walkthrough](walkthrough.md) | Selected queries and analytical techniques |
 | [Key Findings](findings.md) | Results and business implications |
 | [Complete SQL Code](sql/cyclistic_analysis.sql) | Full SQL analysis |
+
+---
+
+*Associated with COOP Careers Data Analytics Fellowship.*
