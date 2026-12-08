@@ -44,9 +44,4 @@ Identify opportunities to convert casual riders into annual members by understan
 3. Data cleaning and validation
 4. Exploratory data analysis
 5. Business insights and recommendations
-6. AI-assisted marketing strategy
-
----
-
-**Alex Garcia**  
-Data Analytics Portfolio
+6. AI-assisted marketing strateg
