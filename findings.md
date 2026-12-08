@@ -1,6 +1,6 @@
-# Key Findings
+# Analytical Findings
 
-## Monthly Ridership
+## 01 — Monthly Ridership
 
 | Month | Total Trips |
 |---|---:|
@@ -8,23 +8,55 @@
 | February | 151,880 |
 | March | 298,155 |
 
-- Ridership increased throughout Q1 2025.
-- March accounted for 50.6% of total trips.
-- Ridership increased by 115% between January and March.
+- Ridership increased by 115% from January to March.
+- March accounted for 50.6% of quarterly trip volume.
 
-## Business Implications
+## 02 — Customer Segmentation
 
-- Increase bike availability during periods of higher demand.
-- Align membership promotions with peak riding periods.
-- Use rider segmentation to develop targeted marketing campaigns.
+Before data cleaning:
 
-## Next Steps
+| Rider Type | Total Trips | Share |
+|---|---:|---:|
+| Member | 450,948 | 76.6% |
+| Casual | 137,776 | 23.4% |
 
-- Compare hourly and daily riding patterns.
-- Evaluate differences between casual riders and annual members.
-- Analyze trip duration and station popularity.
-- Extend the analysis across a full year to evaluate seasonality.
+Annual members accounted for the majority of recorded trips.
+
+## 03 — Data Quality
+
+| Metric | Records |
+|---|---:|
+| Original Dataset | 588,724 |
+| Cleaned Dataset | 417,656 |
+| Excluded Records | 171,068 |
+| Retention Rate | 70.9% |
+
+Records were excluded based on trip duration and missing station information.
+
+## 04 — Long-Duration Trips
+
+| Rider Type | Trips of 30+ Minutes |
+|---|---:|
+| Casual | 12,013 |
+| Member | 13,217 |
+
+Members recorded more long-duration trips in absolute terms. Relative frequencies require comparison against cleaned membership totals.
+
+## Business Recommendations
+
+- Align bike availability with observed demand.
+- Evaluate membership promotions using hourly ridership patterns.
+- Prioritize high-traffic stations for targeted marketing.
+
+## Limitations
+
+- Analysis is limited to Q1 2025.
+- Excluding incomplete station records may introduce selection bias.
+- Trip counts represent rides rather than unique customers.
+- Additional data is required to evaluate annual seasonality.
 
 ---
 
-[SQL Analysis](sql/cyclistic_analysis.sql) | [Technical Walkthrough](walkthrough.md) | [README](README.md)
+[SQL Walkthrough](walkthrough.md) |
+[Complete SQL Code](sql/cyclistic_analysis.sql) |
+[README](README.md)
