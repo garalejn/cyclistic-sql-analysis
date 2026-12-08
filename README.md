@@ -1,6 +1,6 @@
 # Cyclistic | Bike-Share Data Analysis
 
-`BigQuery SQL` `Tableau` `Excel` `Data Cleaning` `Feature Engineering` `Exploratory Data Analysis`
+`BigQuery SQL` `Tableau` `Excel` `Data Cleaning` `Feature Engineering` `Data Aggregation` `Exploratory Data Analysis`
 
 ## Overview
 
@@ -18,12 +18,26 @@ Analysis of Q1 2025 bike-share trip data to identify behavioral differences betw
 
 ## Methodology
 
-- Data consolidation using `UNION ALL`
-- Data cleaning and validation
-- Feature engineering using `CASE`, `EXTRACT`, and `TIMESTAMP_DIFF`
-- Data aggregation using `COUNT`, `AVG`, and `GROUP BY`
-- Frequency-based ranking
-- Data visualization in Tableau
+### Data Processing
+
+- Consolidated three monthly datasets using `UNION ALL`.
+- Filtered trips to durations between 1 and 1,440 minutes.
+- Excluded records with missing starting or ending stations.
+- Retained 70.9% of the original dataset.
+
+### Feature Engineering
+
+- Calculated trip duration using `TIMESTAMP_DIFF`.
+- Extracted day-of-week and hourly variables using `EXTRACT`.
+- Classified round-trip and one-way rides using `CASE`.
+
+### Exploratory Data Analysis
+
+- Aggregated trip counts using `COUNT` and `GROUP BY`.
+- Calculated average ride duration using `AVG`.
+- Filtered records using `WHERE`.
+- Ranked station popularity using `ORDER BY` and `LIMIT`.
+- Visualized ridership patterns in Tableau.
 
 ## Results
 
@@ -32,8 +46,20 @@ Analysis of Q1 2025 bike-share trip data to identify behavioral differences betw
 </p>
 
 - Annual member ridership peaks at 8 AM and 5 PM.
+- Casual riders average 16.93 minutes per trip compared to 10.03 minutes for members.
 - Casual trips are 68.8% longer on average.
+- 12,013 casual trips lasted at least 30 minutes.
 - Streeter Dr & Grand Ave recorded the highest casual ridership with 2,162 trips.
+
+## Business Application
+
+Use temporal riding patterns, trip duration, and station-level demand to inform the timing, messaging, and placement of membership promotions.
+
+## Project Documentation
+
+- [SQL Walkthrough](walkthrough.md)
+- [Complete SQL Script](sql/cyclistic_analysis.sql)
+- [Key Findings and Limitations](findings.md)
 
 ---
 
