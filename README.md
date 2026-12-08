@@ -44,4 +44,4 @@ Analyzed 588,724 bike-share trip records from Q1 2025 to evaluate ridership patt
 
 ---
 
-*Associated with COOP Careers Data Analytics Fellowship.*
+*COOP Careers Data Analytics Fellowship.*
