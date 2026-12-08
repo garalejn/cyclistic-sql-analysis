@@ -1,6 +1,6 @@
 # Cyclistic | Bike-Share Data Analysis
 
-`BigQuery SQL` `Tableau` `Data Cleaning` `Feature Engineering` `Data Aggregation` `Exploratory Data Analysis`
+`BigQuery SQL` `Tableau` `Excel` `Data Cleaning` `Feature Engineering` `Data Aggregation` `Exploratory Data Analysis`
 
 ## Project Overview
 
