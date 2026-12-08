@@ -1,62 +1,44 @@
-# Analytical Findings
+# Key Findings
 
-## 01 — Monthly Ridership
+This analysis examines 417,656 cleaned bike-share trip records from Q1 2025 to identify differences in riding behavior between casual riders and annual members.
 
-| Month | Total Trips |
-|---|---:|
-| January | 138,689 |
-| February | 151,880 |
-| March | 298,155 |
+## Hourly Ridership
 
-- Ridership increased by 115% from January to March.
-- March accounted for 50.6% of quarterly trip volume.
+<p align="center">
+  <img width="600" alt="Hourly Ridership by Membership Type" src="https://github.com/user-attachments/assets/8029da12-8219-4f56-830f-88a034fb7fdf" />
+</p>
 
-## 02 — Customer Segmentation
+**Finding:** Annual members show peak ridership at 8 AM and 5 PM, suggesting commuting behavior. Casual ridership peaks at 5 PM.
 
-Before data cleaning:
+## Average Ride Duration
 
-| Rider Type | Total Trips | Share |
-|---|---:|---:|
-| Member | 450,948 | 76.6% |
-| Casual | 137,776 | 23.4% |
+<p align="center">
+  <img width="600" alt="Average Ride Duration by Membership Type" src="https://github.com/user-attachments/assets/40e333ce-718e-4315-9953-5aabc0e96c54" />
+</p>
 
-Annual members accounted for the majority of recorded trips.
+**Finding:** Casual riders average 16.93 minutes per trip compared to 10.03 minutes for annual members, representing a 68.8% longer average ride duration.
 
-## 03 — Data Quality
+## Station Popularity
 
-| Metric | Records |
-|---|---:|
-| Original Dataset | 588,724 |
-| Cleaned Dataset | 417,656 |
-| Excluded Records | 171,068 |
-| Retention Rate | 70.9% |
+<p align="center">
+  <img width="800" alt="Top 10 Starting Stations Among Casual Riders" src="https://github.com/user-attachments/assets/215bbb0b-0e49-4a61-979c-fa74f042f5ec" />
+</p>
 
-Records were excluded based on trip duration and missing station information.
-
-## 04 — Long-Duration Trips
-
-| Rider Type | Trips of 30+ Minutes |
-|---|---:|
-| Casual | 12,013 |
-| Member | 13,217 |
-
-Members recorded more long-duration trips in absolute terms. Relative frequencies require comparison against cleaned membership totals.
+**Finding:** Streeter Dr & Grand Ave recorded the most casual rides with 2,162 trips, followed by DuSable Lake Shore Dr & Monroe St with 1,754 trips.
 
 ## Business Recommendations
 
-- Align bike availability with observed demand.
-- Evaluate membership promotions using hourly ridership patterns.
-- Prioritize high-traffic stations for targeted marketing.
+- Target casual riders with membership promotions during peak afternoon hours.
+- Test marketing campaigns emphasizing the value of annual memberships for longer rides.
+- Prioritize advertisements at popular casual rider stations.
 
 ## Limitations
 
 - Analysis is limited to Q1 2025.
-- Excluding incomplete station records may introduce selection bias.
-- Trip counts represent rides rather than unique customers.
-- Additional data is required to evaluate annual seasonality.
+- 29.1% of raw records were excluded during cleaning.
+- Trip records represent rides rather than unique riders.
+- Trip purpose and membership conversion likelihood cannot be directly determined.
 
 ---
 
-[SQL Walkthrough](walkthrough.md) |
-[Complete SQL Code](sql/cyclistic_analysis.sql) |
-[README](README.md)
+[Project Overview](README.md) | [SQL Walkthrough](walkthrough.md)
