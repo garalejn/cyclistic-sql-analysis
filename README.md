@@ -1,6 +1,6 @@
 # Cyclistic | Bike-Share Data Analysis
 
-`BigQuery SQL` `Data Visualization`
+`BigQuery SQL` `Tableau` `Feature Engineering` `Data Aggregation` `Customer Segmentation`
 
 ## Project Overview
 
